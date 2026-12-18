@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aureva Aid Chat – Anonymous, moderated conversations</title>
+<meta name="description" content="Talk to someone new, anonymously. No sign-up, no accounts. Messages disappear after 20 minutes.">
+<meta name="theme-color" content="#0f3d3e">
+<meta property="og:title" content="Aureva Aid Chat">
+<meta property="og:description" content="Anonymous one-to-one and open-room conversations. No sign-up. Messages vanish after 20 minutes.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand"><img src="/favicon.svg" alt="" width="30" height="30"><span>Aureva <em>Aid</em> Chat</span></div>
+  <div class="pill" id="online" aria-live="polite"><i></i><span>Connecting…</span></div>
+</header>
+
+<main id="main">
+  <section id="home" class="home">
+    <div class="hero">
+      <p class="eyebrow">Anonymous · Moderated · No sign-up</p>
+      <h1>Talk to someone new,<br>safely and anonymously.</h1>
+      <p class="lead">No account, email or phone number. You get a random name each visit, and every message disappears after 20 minutes.</p>
+    </div>
+
+    <div class="cards">
+      <button class="card primary" id="rand">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg></span>
+        <b>Chat with a stranger</b>
+        <span>Get matched one-to-one with someone online right now.</span>
+        <span class="go">Start chatting →</span>
+      </button>
+      <div class="card">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H9l-5 4V5z"/></svg></span>
+        <b>Join an open room</b>
+        <span>Group conversations anyone can join.</span>
+        <div class="rooms" id="rooms"></div>
+      </div>
+    </div>
+
+    <ul class="trust">
+      <li><b>Anonymous</b><span>No login. Random name every visit.</span></li>
+      <li><b>Private</b><span>Messages auto-delete after 20 minutes.</span></li>
+      <li><b>Moderated</b><span>Links, contact details and offensive language are blocked automatically.</span></li>
+      <li><b>Text only</b><span>No images or files can be shared.</span></li>
+    </ul>
+
+    <section class="rules" aria-labelledby="rules-h">
+      <h2 id="rules-h">Community rules</h2>
+      <ul>
+        <li>Be kind and respectful. Harassment is not tolerated.</li>
+        <li>Never share personal details such as phone numbers, addresses, passwords or financial information.</li>
+        <li>Use <b>Report</b> if someone makes you uncomfortable. Repeated reports result in a temporary block.</li>
+        <li>This service is for adults (18+).</li>
+      </ul>
+    </section>
+  </section>
+
+  <section id="chat" class="chat" hidden>
+    <div class="bar">
+      <button class="ghost" id="back" aria-label="Leave chat">← Leave</button>
+      <div class="who"><strong id="title"></strong><small id="status"></small></div>
+      <button class="ghost" id="next" hidden>Next</button>
+      <button class="ghost danger" id="rep" hidden>Report</button>
+    </div>
+    <div id="log" class="log" role="log" aria-live="polite"></div>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <form id="f" class="composer" autocomplete="off">
+      <input id="t" maxlength="500" placeholder="Type a message…" aria-label="Message">
+      <span id="count" class="count" aria-hidden="true">0/500</span>
+      <button id="send" type="submit" disabled>Send</button>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">Aureva Aid Chat · Be respectful. Messages are automatically deleted after 20 minutes.</footer>
+
+<div class="modal" id="terms" hidden role="dialog" aria-modal="true" aria-labelledby="terms-h">
+  <div class="sheet">
+    <h2 id="terms-h">Before you start</h2>
+    <p>Please confirm to continue. You will be chatting with real people you don't know.</p>
+    <label class="check"><input type="checkbox" id="agree"> <span>I am 18 or older and I agree to follow the community rules.</span></label>
+    <div class="actions">
+      <button class="ghost" id="tcancel">Cancel</button>
+      <button class="solid" id="tgo" disabled>Continue</button>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
